@@ -1,3 +1,45 @@
 
-$main-text-color: #f5f5f5;
-$thin-font-weight: 350;
+/* Cerulean / Sapphire / Deep Cobalt Canvas */
+$bg-abyss: #060f1e;
+$bg-deep: #09213a;
+$bg-cobalt: #0e3b6e;
+$bg-cerulean: #18649c;
+
+/* Electric Cyan & Ice Accents */
+$accent-cyan: #38bdf8;
+$accent-electric: #00a8ff;
+$accent-ice: #bae6fd;
+$accent-glow: rgba(56, 189, 248, 0.45);
+$lcd-green: #34d399;
+
+/* Brushed Silver / Chrome Bevels & Titlebars */
+$chrome-highlight: #ffffff;
+$chrome-light: #e2e8f0;
+$chrome-mid: #b8c4d4;
+$chrome-steel: #7f8fa4;
+$chrome-shadow: #334155;
+$chrome-dark: #162234;
+
+/* Translucent Cobalt Gel Panels */
+$panel-top: rgba(16, 44, 82, 0.84);
+$panel-bottom: rgba(7, 20, 40, 0.92);
+$card-bg: rgba(9, 27, 52, 0.78);
+$card-hover: rgba(16, 46, 86, 0.9);
+$lcd-bg: #041020;
+
+/* Typography */
+$text-primary: #f0f6fc;
+$text-secondary: #c2d4e8;
+$text-muted: #829ab5;
+$text-ink: #09172a;
+
+/* Font Stacks */
+$font-display: "Chakra Petch", "Space Grotesk", sans-serif;
+$font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+$font-mono: "JetBrains Mono", monospace;
+$font-pixel: "Silkscreen", monospace;
+
+/* Geometry */
+$radius-window: 8px;
+$radius-card: 5px;
+$radius-pill: 999px;
