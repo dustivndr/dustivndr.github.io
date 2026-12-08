@@ -26,6 +26,17 @@ body {
     position: relative;
 }
 
+.main-background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: 
+        linear-gradient(rgba(0, 0, 0, 0.1),
+        rgba(0, 0, 0, 0.1)),
+        url('{{ "/assets/img/red_star_os_1.jpg" | relative_url }}')
+        center center / cover no-repeat;
+}
+
 ::-webkit-scrollbar {
     width: 12px;
     height: 12px;
