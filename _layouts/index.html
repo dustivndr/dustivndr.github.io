@@ -13,6 +13,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@600;700&display=swap"
         rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/selawik@1.0.1/selawik.min.css" />
 </head>
 
 <body>
@@ -98,19 +99,19 @@
                     <ul class="status-list">
                         <li class="status-item">
                             <div class="status-label"><span class="pulse-dot"></span> Tinkering With</div>
-                            <div class="status-value">Pure-JS digital image processing &amp; Jekyll Sass themes</div>
+                            <div class="status-value"><span data-status="building"></span></div>
                         </li>
                         <li class="status-item">
                             <div class="status-label">⌚ Wrist Check</div>
-                            <div class="status-value">Seiko 5 Sports SRPD55 (Automatic)</div>
+                            <div class="status-value"><span data-status="wrist"></span></div>
                         </li>
                         <li class="status-item">
                             <div class="status-label">💧 Scent of the Day</div>
-                            <div class="status-value">Bleu de Chanel EDP — crisp citrus &amp; cedar</div>
+                            <div class="status-value"><span data-status="scent"></span></div>
                         </li>
                         <li class="status-item">
                             <div class="status-label">🎮 Unwinding</div>
-                            <div class="status-value">Late-night Minecraft building &amp; lo-fi mixes</div>
+                            <div class="status-value"><span data-status="playing"></span></div>
                         </li>
                     </ul>
                 </div>
@@ -510,6 +511,7 @@
     <div class="y2k-toast" id="y2kToast" role="status" aria-live="polite"></div>
 
     <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/status.js' | relative_url }}"></script>
 
 </body>
 
