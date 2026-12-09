@@ -11,52 +11,74 @@ $accent-ice: #bae6fd;
 $accent-glow: rgba(56, 189, 248, 0.45);
 $lcd-green: #34d399;
 
-/* ==========================================================================
-   Universal Trim / Hardware Metallic Palette (Select ONE preset below)
-   ========================================================================== */
+// ==========================================================================
+//                   Universal Trim / Hardware Palette
+// ==========================================================================
 
-/* --- PRESET A: Titanium Metallic (Satin / Anodized Hardware - Active) --- */
-$trim-highlight: #d8dee6;
-$trim-light:     #b4becb;
-$trim-mid:       #8b96a5;
-$trim-steel:     #687382;
-$trim-shadow:    #414a56;
-$trim-dark:      #252c35;
-$trim-glow:      rgba(180, 190, 203, 0.28);
+/* --- PRESET A: Titanium Metallic (Smooth Satin / Anodized Hardware - Active) --- */
+$trim-highlight: #e4eaf2;  
+$trim-light:     #c4cedb; 
+$trim-mid:       #a2aebf; 
+$trim-steel:     #768496;
+$trim-shadow:    #444e5c; 
+$trim-dark:      #252c36; 
+$trim-glow:      rgba(228, 234, 242, 0.34);
 
-/* --- PRESET B: Brushed Silver / Chrome (Bright Vista / Y2K Specular) --- */
-// $trim-highlight: #ffffff;
-// $trim-light:     #e2e8f0;
-// $trim-mid:       #b8c4d4;
-// $trim-steel:     #7f8fa4;
-// $trim-shadow:    #334155;
-// $trim-dark:      #162234;
-// $trim-glow:      rgba(226, 232, 240, 0.35);
+/* --- PRESET B: Brushed Silver (Smooth Light Metallic) --- */
+// $trim-highlight: #f8fafc;
+// $trim-light:     #dce4ee;
+// $trim-mid:       #bcc8d8;
+// $trim-steel:     #8c9bad;
+// $trim-shadow:    #4b5869;
+// $trim-dark:      #26303d;
+// $trim-glow:      rgba(241, 245, 249, 0.38);
 
-/* --- PRESET C: Dark Gunmetal (Subtle Smoked Hardware) --- */
-// $trim-highlight: #b0b8c4;
-// $trim-light:     #858f9e;
-// $trim-mid:       #5c6675;
-// $trim-steel:     #3f4754;
-// $trim-shadow:    #252b35;
-// $trim-dark:      #13171e;
-// $trim-glow:      rgba(133, 143, 158, 0.22);
+/* --- PRESET C: Dark Gunmetal (Smooth Smoked Hardware) --- */
+// $trim-highlight: #c5ced9;
+// $trim-light:     #9aa5b4;
+// $trim-mid:       #737f90;
+// $trim-steel:     #4c5664;
+// $trim-shadow:    #2d3540;
+// $trim-dark:      #171c24;
+// $trim-glow:      rgba(197, 206, 217, 0.24);
 
-/* --- PRESET D: Cool Ice-Slate (Blends Closer to Cerulean) --- */
-// $trim-highlight: #e0f2fe;
-// $trim-light:     #bae6fd;
-// $trim-mid:       #7dd3fc;
-// $trim-steel:     #4b7b9d;
-// $trim-shadow:    #284b66;
-// $trim-dark:      #13293d;
-// $trim-glow:      rgba(125, 211, 252, 0.32);
+/* --- PRESET D: Cool Ice-Slate (Smooth Cerulean-Tinted Trim) --- */
+// $trim-highlight: #e8f4fc;
+// $trim-light:     #c7e2f5;
+// $trim-mid:       #99c4e3;
+// $trim-steel:     #6292b5;
+// $trim-shadow:    #365c78;
+// $trim-dark:      #1b3447;
+// $trim-glow:      rgba(224, 242, 254, 0.34);
+
+/* --- PRESET E: Winamp 3 / Cyber Hardware (Cool Silver-Slate + Deep Bevels) --- */
+// $trim-highlight: #e6ecf5;   // Crisp top hardware edge
+// $trim-light:     #c4cfde;   // Brushed metallic faceplate
+// $trim-mid:       #93a1b5;   // Mid-tone beveled metal
+// $trim-steel:     #5e6c80;   // Recessed groove / slider track
+// $trim-shadow:    #2d3748;   // Dark outer frame / bezel edge
+// $trim-dark:      #141b24;   // Deep recessed shadow / LCD frame
+// $trim-glow:      rgba(196, 207, 222, 0.28);
+
+// ==========================================================================
+//                       Panels (for the window body)
+// ==========================================================================
 
 /* Translucent Cobalt Gel Panels */
-$panel-top: rgba(16, 44, 82, 0.84);
-$panel-bottom: rgba(7, 20, 40, 0.92);
-$card-bg: rgba(9, 27, 52, 0.78);
-$card-hover: rgba(16, 46, 86, 0.9);
-$lcd-bg: #041020;
+// $panel-top: rgba(16, 44, 82, 0.84);
+// $panel-bottom: rgba(7, 20, 40, 0.92);
+// $card-bg: rgba(9, 27, 52, 0.78);
+// $card-hover: rgba(16, 46, 86, 0.9);
+// $lcd-bg: #041020;
+
+/* Translucent Obsidian Gel Panels */
+$panel-top: rgba(34, 38, 44, 0.84);
+$panel-bottom: rgba(14, 16, 20, 0.92);
+$card-bg: rgba(22, 25, 30, 0.78);
+$card-hover: rgba(36, 41, 48, 0.90);
+$lcd-bg: #080a0d;
+
+// ==========================================================================
 
 /* Typography */
 $text-primary: #f0f6fc;
