@@ -1,4 +1,3 @@
-
 /* Cerulean / Sapphire / Deep Cobalt Canvas */
 $bg-abyss: #060f1e;
 $bg-deep: #09213a;
@@ -12,13 +11,45 @@ $accent-ice: #bae6fd;
 $accent-glow: rgba(56, 189, 248, 0.45);
 $lcd-green: #34d399;
 
-/* Brushed Silver / Chrome Bevels & Titlebars */
-$chrome-highlight: #ffffff;
-$chrome-light: #e2e8f0;
-$chrome-mid: #b8c4d4;
-$chrome-steel: #7f8fa4;
-$chrome-shadow: #334155;
-$chrome-dark: #162234;
+/* ==========================================================================
+   Universal Trim / Hardware Metallic Palette (Select ONE preset below)
+   ========================================================================== */
+
+/* --- PRESET A: Titanium Metallic (Satin / Anodized Hardware - Active) --- */
+$trim-highlight: #d8dee6;
+$trim-light:     #b4becb;
+$trim-mid:       #8b96a5;
+$trim-steel:     #687382;
+$trim-shadow:    #414a56;
+$trim-dark:      #252c35;
+$trim-glow:      rgba(180, 190, 203, 0.28);
+
+/* --- PRESET B: Brushed Silver / Chrome (Bright Vista / Y2K Specular) --- */
+// $trim-highlight: #ffffff;
+// $trim-light:     #e2e8f0;
+// $trim-mid:       #b8c4d4;
+// $trim-steel:     #7f8fa4;
+// $trim-shadow:    #334155;
+// $trim-dark:      #162234;
+// $trim-glow:      rgba(226, 232, 240, 0.35);
+
+/* --- PRESET C: Dark Gunmetal (Subtle Smoked Hardware) --- */
+// $trim-highlight: #b0b8c4;
+// $trim-light:     #858f9e;
+// $trim-mid:       #5c6675;
+// $trim-steel:     #3f4754;
+// $trim-shadow:    #252b35;
+// $trim-dark:      #13171e;
+// $trim-glow:      rgba(133, 143, 158, 0.22);
+
+/* --- PRESET D: Cool Ice-Slate (Blends Closer to Cerulean) --- */
+// $trim-highlight: #e0f2fe;
+// $trim-light:     #bae6fd;
+// $trim-mid:       #7dd3fc;
+// $trim-steel:     #4b7b9d;
+// $trim-shadow:    #284b66;
+// $trim-dark:      #13293d;
+// $trim-glow:      rgba(125, 211, 252, 0.32);
 
 /* Translucent Cobalt Gel Panels */
 $panel-top: rgba(16, 44, 82, 0.84);
