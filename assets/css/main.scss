@@ -818,7 +818,7 @@ body {
     color: $accent-cyan;
 }
 
-/* 5 Glossy Cyan-Blue Breathing Telemetry Orbs */
+/* Telemetry Orbs */
 .telemetry-orbs {
     display: inline-flex;
     align-items: center;
@@ -826,48 +826,40 @@ body {
 }
 
 .telemetry-orb {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #ffffff 0%, #7dd3fc 38%, #0284c7 82%, #082f49 100%);
-    border: 1px solid rgba(224, 242, 254, 0.85);
-    box-shadow:
-        inset 0 1px 1px #ffffff,
-        0 0 8px rgba(56, 189, 248, 0.9);
-    animation: orbPulse 2.4s infinite ease-in-out;
+    background: $accent-cyan;
+    border: none;
+    box-shadow: none;
+    opacity: 0.25;
+    animation: lcdStepBlink 2.5s steps(1, end) infinite;
 }
 
 .telemetry-orb:nth-child(1) {
     animation-delay: 0s;
 }
 .telemetry-orb:nth-child(2) {
-    animation-delay: 0.35s;
+    animation-delay: 0.5s;
 }
 .telemetry-orb:nth-child(3) {
-    animation-delay: 0.7s;
+    animation-delay: 1s;
 }
 .telemetry-orb:nth-child(4) {
-    animation-delay: 1.05s;
+    animation-delay: 1.5s;
 }
 .telemetry-orb:nth-child(5) {
-    animation-delay: 1.4s;
+    animation-delay: 2s;
 }
 
-@keyframes orbPulse {
+@keyframes lcdStepBlink {
     0%,
-    100% {
-        opacity: 0.28;
-        transform: scale(0.88);
-        box-shadow:
-            inset 0 1px 1px rgba(255, 255, 255, 0.4),
-            0 0 2px rgba(56, 189, 248, 0.2);
-    }
-    50% {
+    20% {
         opacity: 1;
-        transform: scale(1.08);
-        box-shadow:
-            inset 0 1px 1px #ffffff,
-            0 0 10px rgba(56, 189, 248, 0.95);
+    }
+    21%,
+    100% {
+        opacity: 0.25;
     }
 }
 
