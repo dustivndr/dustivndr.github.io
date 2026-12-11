@@ -2,6 +2,7 @@
 ---
 
 @import "default";
+@import "typography";
 
 *,
 *::before,
@@ -17,10 +18,9 @@ html {
 }
 
 body {
-    font-family: $font-sans;
+    @include type-style(body);
     background-color: $bg-abyss;
     color: $text-primary;
-    line-height: 1.58;
     min-height: 100vh;
     overflow-x: hidden;
     position: relative;
@@ -93,7 +93,7 @@ body {
     overflow: hidden;
 }
 
-/* Left Brand Zone — Bright Brushed Silver Plate */
+/* Left Brand Zone*/
 .brand-zone {
     display: flex;
     align-items: center;
@@ -114,12 +114,9 @@ body {
         1px 0 0 rgba(255, 255, 255, 0.75);
 }
 
-/* High-Contrast Orbitron Brand Title on Silver */
+/* Brand Title */
 .brand-title {
-    font-family: $font-future;
-    font-weight: 800;
-    font-size: 1.24rem;
-    letter-spacing: 0.06em;
+    @include type-style(brand);
     background: linear-gradient(180deg, #0284c7 0%, #0369a1 52%, $bg-cobalt 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -128,42 +125,42 @@ body {
         drop-shadow(0 0 8px rgba(56, 189, 248, 0.35));
 }
 
-// /* Glowing Orb Emblem */
-// .orb-emblem {
-//     width: 28px;
-//     height: 28px;
-//     border-radius: 50%;
-//     position: relative;
-//     background: radial-gradient(circle at 32% 28%, #ffffff 0%, #7dd3fc 28%, #0284c7 68%, #061830 100%);
-//     border: 1.5px solid #ffffff;
-//     box-shadow:
-//         inset 0 2px 3px #ffffff,
-//         0 0 0 1px $trim-shadow,
-//         0 0 12px rgba(56, 189, 248, 0.85);
-//     flex-shrink: 0;
-// }
+/* Glowing Orb Emblem */
+.orb-emblem {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    position: relative;
+    background: radial-gradient(circle at 32% 28%, #ffffff 0%, #7dd3fc 28%, #0284c7 68%, #061830 100%);
+    border: 1.5px solid #ffffff;
+    box-shadow:
+        inset 0 2px 3px #ffffff,
+        0 0 0 1px $trim-shadow,
+        0 0 12px rgba(56, 189, 248, 0.85);
+    flex-shrink: 0;
+}
 
-// .orb-emblem::before {
-//     content: "";
-//     position: absolute;
-//     inset: -4px;
-//     border-radius: 50%;
-//     border: 1px dashed rgba(2, 132, 199, 0.75);
-//     transform: rotate(-22deg) scaleY(0.45);
-// }
+.orb-emblem::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px dashed rgba(2, 132, 199, 0.75);
+    transform: rotate(-22deg) scaleY(0.45);
+}
 
-// .orb-emblem::after {
-//     content: "";
-//     position: absolute;
-//     top: 3px;
-//     left: 5px;
-//     width: 14px;
-//     height: 6px;
-//     border-radius: 50%;
-//     background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.1));
-// }
+.orb-emblem::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 5px;
+    width: 14px;
+    height: 6px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.1));
+}
 
-/* Inset Black Glass Capsule Bordered Inside the Right Silver Shell */
+/* Inset Black Glass Capsule */
 .nav-tabs {
     position: relative;
     display: flex;
@@ -279,7 +276,7 @@ body {
     transform: translateY(-5px) rotate(-45deg);
 }
 
-/* Mobile Metallic Dropdown Drawer */
+/* Mobile Dropdown Drawer */
 .mobile-drawer {
     display: none;
     margin-top: 8px;
@@ -361,6 +358,7 @@ body {
 }
 
 .nav-tab {
+    @include type-style(nav-tab);
     position: relative;
     z-index: 1;
     display: inline-flex;
@@ -368,10 +366,6 @@ body {
     justify-content: center;
     align-self: stretch;
     padding: 0 0.95rem;
-    font-family: $font-sans;
-    font-size: 0.83rem;
-    font-weight: 500;
-    letter-spacing: 0.01em;
     text-transform: lowercase;
     text-decoration: none;
     color: #f0f6fc;
@@ -442,7 +436,6 @@ body {
     overflow: hidden;
 }
 
-/* Smooth Brushed Metallic Titlebar for High Readability */
 .titlebar {
     display: flex;
     align-items: center;
@@ -465,13 +458,10 @@ body {
 }
 
 .window-title {
+    @include type-style(window-title);
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
-    font-family: $font-display;
-    font-size: 0.88rem;
-    font-weight: 700;
-    letter-spacing: 0.03em;
     text-transform: uppercase;
     color: $text-ink;
     text-shadow:
@@ -480,8 +470,7 @@ body {
 }
 
 .title-prefix {
-    font-family: $font-pixel;
-    font-size: 0.62rem;
+    @include type-style(title-prefix);
     color: #075985;
     background: linear-gradient(180deg, #ffffff 0%, $trim-highlight 100%);
     border: 1px solid $trim-steel;
@@ -490,24 +479,6 @@ body {
     box-shadow:
         inset 0 1px 0 #ffffff,
         0 1px 2px rgba(9, 23, 42, 0.2);
-}
-
-/* Titlebar Controls / Glowing Status Orb */
-.titlebar-controls {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-}
-
-.led-dot {
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #ffffff 0%, #38bdf8 45%, #0369a1 88%, #082f49 100%);
-    border: 1px solid $trim-shadow;
-    box-shadow:
-        inset 0 1px 1px #ffffff,
-        0 0 8px rgba(56, 189, 248, 0.9);
 }
 
 .glyph-btn {
@@ -528,7 +499,7 @@ body {
     user-select: none;
 }
 
-/* Interactive Accordion Titlebar & Metallic Arrow Toggle */
+/* Accordion Titlebar & Arrow Toggle */
 .titlebar-accordion {
     cursor: pointer;
     user-select: none;
@@ -577,7 +548,6 @@ body {
     display: none;
 }
 
-/* Translucent Gel Inner Pane */
 .window-body {
     position: relative;
     padding: 1.25rem;
@@ -698,7 +668,7 @@ body {
     margin-bottom: 1rem;
 }
 
-/* Beveled Metallic Avatar Frame with Glossy Blue Inner Border */
+/* Avatar Frame */
 .avatar-chrome-frame {
     width: 102px;
     height: 102px;
@@ -724,9 +694,15 @@ body {
     justify-content: center;
     overflow: hidden;
     position: relative;
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+    }
 }
 
-/* Overlapping Bottom-Right Y2K Glossy Capsule Status Badge */
 .avatar-status-popup {
     position: absolute;
     bottom: -7px;
@@ -857,7 +833,7 @@ body {
     padding: 0.44rem 0.65rem;
 }
 
-/* Y2K Winamp / Mini LCD System Monitor Gadget */
+/* Mini LCD System Monitor Gadget */
 .lcd-monitor-header {
     display: flex;
     align-items: center;
@@ -870,7 +846,7 @@ body {
     border-right-color: $trim-steel;
     border-radius: 4px;
     font-family: $font-pixel;
-    font-size: 0.62rem;
+    font-size: 0.85rem;
     color: $accent-cyan;
 }
 
@@ -1015,7 +991,7 @@ body {
 
 .status-label {
     font-family: $font-pixel;
-    font-size: 0.62rem;
+    font-size: 0.9rem;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: $accent-cyan;
@@ -1023,14 +999,6 @@ body {
     align-items: center;
     gap: 0.4rem;
     margin-bottom: 0.25rem;
-}
-
-.pulse-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: $lcd-green;
-    box-shadow: 0 0 8px $lcd-green;
 }
 
 .status-value {
@@ -1068,7 +1036,7 @@ body {
     gap: 0.55rem;
 }
 
-/* Glossy 3D Y2K Pill Badges */
+/* Pill Badges */
 .pill-badge {
     display: inline-flex;
     align-items: center;
@@ -1093,7 +1061,7 @@ body {
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
 }
 
-/* Personal Things Corner — Interactive Filter Pills & Beveled Shelf Cards */
+/* Personal Things Corner */
 .filter-bar {
     display: flex;
     flex-wrap: wrap;
@@ -1189,7 +1157,7 @@ body {
     margin-bottom: 0.6rem;
 }
 
-/* Glossy Y2K Icon Capsule */
+/* Glossy Icon Capsule */
 .shelf-icon-capsule {
     width: 36px;
     height: 36px;
@@ -1206,8 +1174,7 @@ body {
 }
 
 .shelf-cat {
-    font-family: $font-pixel;
-    font-size: 0.6rem;
+    @include type-style(pixel-badge);
     text-transform: uppercase;
     color: $text-ink;
     background: linear-gradient(180deg, #ffffff 0%, $trim-highlight 100%);
@@ -1226,8 +1193,7 @@ body {
 }
 
 .shelf-sub {
-    font-family: $font-mono;
-    font-size: 0.72rem;
+    @include type-style(info-meta);
     color: $accent-cyan;
     margin-bottom: 0.5rem;
 }
@@ -1278,8 +1244,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-family: $font-mono;
-    font-size: 0.71rem;
+    @include type-style(info-meta);
     color: $accent-cyan;
     margin-bottom: 0.22rem;
 }
@@ -1598,12 +1563,12 @@ body {
     flex-wrap: wrap;
 }
 
-.footer-bottom-links a {
+.footer-bottom-bar a {
     color: $text-secondary;
     text-decoration: none;
 }
 
-.footer-bottom-links a:hover {
+.footer-bottom-bar a:hover {
     color: $accent-cyan;
 }
 
@@ -1641,7 +1606,7 @@ body {
     box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.45);
 }
 
-/* Non-blocking Y2K System Toast */
+/* System Toast */
 .toast {
     position: fixed;
     bottom: 18px;
