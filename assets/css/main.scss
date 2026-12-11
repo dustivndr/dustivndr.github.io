@@ -32,7 +32,7 @@ body {
     z-index: -1;
     background:
         linear-gradient(rgba(0, 0, 0, 0.1),
-        rgba(0, 0, 0, 0.1)),
+        rgba(0, 0, 0, 0.5)),
         url('{{ "/assets/img/red_star_os_1.jpg" | relative_url }}')
         center center / cover no-repeat;
 }
@@ -70,94 +70,139 @@ body {
     display: flex;
     align-items: stretch;
     justify-content: space-between;
-    flex-wrap: wrap;
-    min-height: 46px;
+    flex-wrap: nowrap;
+    min-height: 48px;
+    padding: 5px 6px 5px 0; /* Creates the silver border framing the black glass capsule */
     background: linear-gradient(
         180deg,
         $trim-highlight 0%,
-        $trim-light 32%,
-        $trim-mid 64%,
-        $trim-steel 90%,
-        $trim-light 100%
+        $trim-light 36%,
+        $trim-mid 72%,
+        $trim-steel 100%
     );
     border: 2px solid $trim-light;
     border-top-color: $trim-highlight;
     border-left-color: $trim-highlight;
-    border-right-color: $trim-steel;
+    border-right-color: $trim-shadow;
     border-bottom-color: $trim-shadow;
-    border-radius: 7px;
+    border-radius: 10px 14px 14px 10px;
     box-shadow:
-        inset 0 1px 0 $trim-highlight,
-        0 10px 26px rgba(3, 10, 24, 0.65);
+        inset 0 1px 0 #ffffff,
+        inset 0 -1px 2px rgba(9, 23, 42, 0.25),
+        0 10px 24px rgba(3, 10, 24, 0.65);
     overflow: hidden;
 }
 
+/* Left Brand Zone — Bright Brushed Silver Plate */
 .brand-zone {
     display: flex;
     align-items: center;
     gap: 0.65rem;
-    padding: 0.35rem 1rem 0.35rem 0.85rem;
+    margin: -5px 0;
+    padding: 0.35rem 1.25rem 0.35rem 1.25rem;
     text-decoration: none;
     background: linear-gradient(
         180deg,
-        rgba(255, 255, 255, 0.94) 0%,
-        rgba(224, 242, 254, 0.88) 52%,
-        rgba(186, 230, 253, 0.85) 100%
+        #ffffff 0%,
+        #e2e8f0 38%,
+        #cbd5e1 72%,
+        #e2e8f0 100%
     );
-    border-right: 2px solid $trim-steel;
-    box-shadow: inset -1px 0 0 $trim-highlight;
-}
-
-/* Glowing Orb Emblem */
-.y2k-orb-emblem {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    position: relative;
-    background: radial-gradient(circle at 32% 28%, #ffffff 0%, #7dd3fc 28%, #0284c7 68%, #061830 100%);
-    border: 1.5px solid #ffffff;
+    border-right: 1.5px solid $trim-shadow;
     box-shadow:
-        inset 0 2px 3px #ffffff,
-        0 0 0 1px $trim-shadow,
-        0 0 12px rgba(56, 189, 248, 0.85);
-    flex-shrink: 0;
+        inset 0 1px 0 #ffffff,
+        1px 0 0 rgba(255, 255, 255, 0.75);
 }
 
-.y2k-orb-emblem::before {
-    content: "";
-    position: absolute;
-    inset: -4px;
-    border-radius: 50%;
-    border: 1px dashed rgba(2, 132, 199, 0.75);
-    transform: rotate(-22deg) scaleY(0.45);
-}
-
-.y2k-orb-emblem::after {
-    content: "";
-    position: absolute;
-    top: 3px;
-    left: 5px;
-    width: 14px;
-    height: 6px;
-    border-radius: 50%;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.1));
-}
-
+/* High-Contrast Orbitron Brand Title on Silver */
 .brand-title {
-    font-family: $font-display;
-    font-weight: 700;
-    font-size: 1.12rem;
-    letter-spacing: 0.03em;
-    color: $text-ink;
-    text-shadow: 0 1px 0 #ffffff;
+    font-family: $font-future;
+    font-weight: 800;
+    font-size: 1.24rem;
+    letter-spacing: 0.06em;
+    background: linear-gradient(180deg, #0284c7 0%, #0369a1 52%, $bg-cobalt 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter:
+        drop-shadow(0 1px 0 #ffffff)
+        drop-shadow(0 0 8px rgba(56, 189, 248, 0.35));
 }
 
+// /* Glowing Orb Emblem */
+// .y2k-orb-emblem {
+//     width: 28px;
+//     height: 28px;
+//     border-radius: 50%;
+//     position: relative;
+//     background: radial-gradient(circle at 32% 28%, #ffffff 0%, #7dd3fc 28%, #0284c7 68%, #061830 100%);
+//     border: 1.5px solid #ffffff;
+//     box-shadow:
+//         inset 0 2px 3px #ffffff,
+//         0 0 0 1px $trim-shadow,
+//         0 0 12px rgba(56, 189, 248, 0.85);
+//     flex-shrink: 0;
+// }
+
+// .y2k-orb-emblem::before {
+//     content: "";
+//     position: absolute;
+//     inset: -4px;
+//     border-radius: 50%;
+//     border: 1px dashed rgba(2, 132, 199, 0.75);
+//     transform: rotate(-22deg) scaleY(0.45);
+// }
+
+// .y2k-orb-emblem::after {
+//     content: "";
+//     position: absolute;
+//     top: 3px;
+//     left: 5px;
+//     width: 14px;
+//     height: 6px;
+//     border-radius: 50%;
+//     background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.1));
+// }
+
+/* Inset Black Glass Capsule Bordered Inside the Right Silver Shell */
 .nav-tabs {
+    position: relative;
     display: flex;
     align-items: stretch;
-    flex-wrap: wrap;
-    flex: 1;
-    justify-content: flex-end;
+    flex-wrap: nowrap;
+    flex: 0 1 auto;
+    margin-left: auto;
+    padding: 0 6px;
+    border-radius: 8px 11px 11px 8px;
+    background: linear-gradient(
+        180deg,
+        #353b45 0%,
+        #191d24 48%,
+        #06080c 50%,
+        #101318 100%
+    );
+    border: 1.5px solid $trim-shadow;
+    border-bottom-color: rgba(255, 255, 255, 0.72);
+    border-right-color: rgba(255, 255, 255, 0.55);
+    box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.88),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    overflow: hidden;
+}
+
+/* Specular glass highlight across the top half of the black capsule */
+.nav-tabs::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 46%;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.2) 0%,
+        rgba(255, 255, 255, 0.03) 100%
+    );
+    pointer-events: none;
 }
 
 /* Mobile Hamburger Button */
@@ -316,52 +361,63 @@ body {
 }
 
 .nav-tab {
+    position: relative;
+    z-index: 1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.4rem;
     align-self: stretch;
-    padding: 0.45rem 1rem;
-    font-family: $font-display;
-    font-size: 0.84rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: $text-ink;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+    padding: 0 0.95rem;
+    font-family: $font-sans;
+    font-size: 0.83rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    text-transform: lowercase;
+    text-decoration: none;
+    color: #f0f6fc;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
     cursor: pointer;
     border: none;
-    border-left: 1px solid rgba(255, 255, 255, 0.45);
-    border-right: 1px solid rgba(68, 78, 92, 0.35);
+    border-right: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.85);
     background: transparent;
-    transition: all 0.14s ease;
+    transition: background 0.14s ease, color 0.14s ease;
 }
 
 .nav-tab::before {
-    content: "▸";
-    font-size: 0.75rem;
-    color: $accent-cyan;
-    opacity: 0.75;
+    content: none;
 }
 
-.nav-tab:hover,
-.nav-tab.active {
-    color: $text-ink;
+.nav-tab:last-child {
+    border-right: none;
+    box-shadow: none;
+}
+
+.nav-tab:hover {
+    color: #ffffff;
     background: linear-gradient(
         180deg,
-        #ffffff 0%,
-        $trim-highlight 45%,
-        $trim-light 100%
+        rgba(125, 211, 252, 0.34) 0%,
+        rgba(14, 116, 144, 0.45) 49%,
+        rgba(6, 28, 56, 0.82) 50%,
+        rgba(2, 132, 199, 0.55) 100%
+    );
+}
+
+.nav-tab.active {
+    font-weight: 700;
+    color: $text-ink;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+    background: linear-gradient(
+        180deg,
+        #e0f2fe 0%,
+        #7dd3fc 48%,
+        $accent-cyan 50%,
+        $accent-ice 100%
     );
     box-shadow:
         inset 0 1px 0 #ffffff,
-        inset 0 -2px 0 $accent-electric;
-}
-
-.nav-tab.active::before {
-    content: "◆";
-    color: #0284c7;
-    opacity: 1;
+        0 0 12px $accent-glow;
 }
 
 // ==========================================================================
