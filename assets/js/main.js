@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     // Helper for non-blocking Y2K system notifications
-    const toastEl = document.getElementById('y2kToast');
+    const toastEl = document.getElementById('toast');
     let toastTimer;
     function showSystemToast(msg) {
         if (!toastEl) return;
