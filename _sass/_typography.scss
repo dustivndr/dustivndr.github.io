@@ -1,0 +1,124 @@
+/* Text Colors */
+$text-primary: #f0f6fc;
+$text-secondary: #c2d4e8;
+$text-muted: #829ab5;
+$text-ink: #09172a;
+
+/* Font Stacks */
+$font-display: "Chakra Petch", "Space Grotesk", sans-serif;
+$font-modern: "Electrolize", sans-serif;
+$font-modern-zh: "WDXL Lubrifont SC", sans-serif;
+$font-future: "Orbitron", sans-serif;
+// $font-future: "Michroma", sans-serif;
+$font-sans:
+    "Segoe UI",
+    "Selawik",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Noto Sans",
+    sans-serif;
+$font-mono: "JetBrains Mono", monospace;
+$font-pixel: "VT323", monospace; 
+$font-pixel1: "Silkscreen", monospace; // bigger pixel font
+
+/* Global control */
+:root {
+    --font-display: #{$font-display};
+    --font-modern: #{$font-modern};
+    --font-future: #{$font-future};
+    --font-modern-zh: #{$font-modern-zh};
+    --font-sans: #{$font-sans};
+    --font-mono: #{$font-mono};
+    --font-pixel: #{$font-pixel};
+    --font-pixel1: #{$font-pixel1};
+}
+
+/* Typography Roles Map (Pairs family + size + weight + tracking) */
+$type-roles: (
+    body: (
+        family: var(--font-sans),
+        size: 0.95rem,
+        weight: 400,
+        line-height: 1.65,
+        tracking: normal
+    ),
+    brand: (
+        family: var(--font-future),
+        size: 1.24rem,
+        weight: 800,
+        line-height: 1.1,
+        tracking: 0.06em
+    ),
+    window-title: (
+        family: var(--font-display),
+        size: 0.88rem,
+        weight: 700,
+        line-height: 1.2,
+        tracking: 0.03em
+    ),
+    nav-tab: (
+        family: var(--font-sans),
+        size: 0.84rem,
+        weight: 500,
+        line-height: 1.2,
+        tracking: 0.04em
+    ),
+    pixel-badge: (
+        family: var(--font-pixel),
+        size: 0.85rem,
+        weight: 400,
+        line-height: 1.1,
+        tracking: 0.05em
+    ),
+    title-prefix: (
+        family: var(--font-pixel1),
+        size: 0.85rem,
+        weight: 400,
+        line-height: 1.1,
+        tracking: 0.05em
+    ),
+    info-meta: (
+        family: var(--font-mono),
+        size: 0.71rem,
+        weight: 500,
+        // line-height: 1.4,
+        tracking: 0.02em
+    )
+);
+
+@mixin type-style($role) {
+    $config: map-get($type-roles, $role);
+    font-family: map-get($config, family);
+    font-size: map-get($config, size);
+    font-weight: map-get($config, weight);
+    line-height: map-get($config, line-height);
+    letter-spacing: map-get($config, tracking);
+}
+
+/* Utility Classes (Drop onto any HTML element when needed) */
+.font-display {
+    font-family: var(--font-display);
+}
+.font-modern {
+    font-family: var(--font-modern);
+}
+.font-modern-zh {
+    font-family: var(--font-modern-zh);
+}
+.font-future {
+    font-family: var(--font-future);
+}
+.font-sans {
+    font-family: var(--font-sans);
+}
+.font-mono {
+    font-family: var(--font-mono);
+}
+.font-pixel {
+    font-family: var(--font-pixel1);
+}
+
+:lang(zh),
+.zh-text {
+    font-family: var(--font-modern-zh), var(--font-sans);
+}
