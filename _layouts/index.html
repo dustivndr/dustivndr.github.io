@@ -7,96 +7,474 @@
     <title>
         Homepage | {{ site.title }}
     </title>
+    {% include head.html %}
     <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/css/index.css' | relative_url }}">
+    <link rel="icon" href="{{ '/assets/favicon/favicon.ico' | relative_url }}" sizes="any">
 </head>
 
 <body>
 
     <div class="main-background"></div>
-    <div class="page">
-        <header> {% include main-header.html %} </header>
-        <main class="main-content">
-        
-                <section id="intro" class="full-container">
-        
-                    <h2>Hi There!</h2>
-                    <p>
-                        I'm Dust. Welcome to my small website. Here are some of the things I can share; please look around.
-                    </p>
-                    <p>
-                        I made this website around mid 2026, during my college's end-of-semester holiday. 
-                        The main inspiration for this website is Windows Vista, but due to the lack of design skills I have, here you go; if it works, it works.
-                    </p>
-                    <p>
-                        For your info:
-                        <ul>
-                            <li>
-                                I'm a photographer; I also used to be an amateur cinematographer. 
-                                All of the films are intended for Film Festivals in Indonesia; 
-                                one of them even won in a <a href="https://www.instagram.com/balikpapanfilmfestival/p/DRZUtA5kqJ5/" target="_blank" title="BalikpapanFilmFestival Instagram Post">National Film Festival in 2025</a>.
-                            </li>
-                            <li>
-                                I'm currently studying Informatics at <a href="https://istts.ac.id/" target="_blank">iSTTS</a>, Indonesia.
-                            </li>
-                            <li>
-                                And of course, I play <a href="https://steamcommunity.com/id/latedust/" target="_blank" title="Checkout Dust's Steam Profile">games</a>.
-                            </li>
-                        </ul>
-                    </p>
 
-                </section>
+    {% include header.html %}
 
-                <div class="two-column">
+    <main class="hub-container">
 
-                    <div class="left-column">
-    
-                        <section id="projects" class="left-container">
-                
-                            <h2>Projects</h2>
-                            <p>Recent projects I made</p>
-        
-                            <!-- <div>
-                                {% assign sorted = site.projects | sort: "project-id" %}
-                                {% for project in sorted %}
-                                {% unless project.hidden %}
-                                    <li>
-                                        <a href="{{ project.url }}">
-                                            {{ project.title }}
-                                        </a>
-                                    </li>
-                                {% endunless %}
-                                {% endfor %}
-                            </div> -->
-                
-                            <p><a href="{{ '/projects' | relative_url }}" style="text-decoration: none;">view more...</a></p>
-                
-                        </section>
-                
-                        <section id="blogs" class="left-container">
-                
-                            <h2>Blog</h2>
-                            <p>No recent blogs yet</p>
-                
-                            <p><!-- <a href="{{ '' | relative_url }}" style="text-decoration: none;"></a> --></p>
-                
-                        </section>
-    
+        <!-- LEFT SIDEBAR  -->
+        <aside class="sidebar-stack">
+
+            <!-- User Profile Window -->
+            <section class="window">
+                <div class="titlebar">
+                    <span class="window-title"><span class="title-prefix">ID</span> User Profile</span>
+                </div>
+                <div class="window-body profile-header">
+                    <div class="avatar-wrapper" id="avatarWrapper">
+                        <div class="avatar-chrome-frame">
+                            <div class="avatar-art">
+                                <img src="{{ '/assets/img/profile-pic.jpeg' | relative_url }}" alt="">
+                            </div>
+                        </div>
+
+                        <!-- Status Badge -->
+                        <button type="button" class="avatar-status-popup" id="avatarStatusBtn" aria-expanded="false"
+                            aria-label="Current user status">
+                            <span class="status-led-emerald" aria-hidden="true"></span>
+                            <span data-status="presence">Online</span>
+                        </button>
+
+                        <!-- Mood Speech Bubble -->
+                        <div class="avatar-mood-bubble" role="status" data-status="mood">
+                            ☕ Late-night coding
+                        </div>
                     </div>
 
-                    <aside class="right-column">
-                        <section class="right-container">
-                            {% include side-panel.html %}
-                        </section>
-                    </aside>
-
+                    <h1 class="profile-name">Dustin I</h1>
+                    <div class="profile-handle">@dustivndr · Surabaya, ID</div>
+                    <p class="profile-bio">
+                        IT &amp; AI student, collecting watches, figures, fragrances, and more!
+                    </p>
+                    <div class="social-row">
+                        <a href="{{ site.social.github }}" class="btn">GitHub</a>
+                        <a href="#sec-cv" class="btn btn-chrome">Contact</a>
+                    </div>
                 </div>
+            </section>
 
-                {{ content }}
-        
-            </main>
-        <footer> {% include main-footer.html %} </footer>
+            <!-- Live Status.gadget -->
+            <section class="window" id="liveStatusWindow">
+                <div class="titlebar titlebar-accordion" id="liveStatusHeader">
+                    <span class="window-title"><span class="title-prefix">SYS</span> Live Status.gadget</span>
+                    <button type="button" class="accordion-btn" id="liveStatusToggle" aria-expanded="true"
+                        aria-controls="liveStatusBody" aria-label="Toggle Live Status gadget">▲</button>
+                </div>
+                <div class="window-body accordion-body" id="liveStatusBody">
+                    <div class="lcd-monitor-header" aria-hidden="true">
+                        <span>NET.TELEMETRY // 128KBPS</span>
+                        <span class="telemetry-orbs">
+                            <span class="telemetry-orb"></span>
+                            <span class="telemetry-orb"></span>
+                            <span class="telemetry-orb"></span>
+                            <span class="telemetry-orb"></span>
+                            <span class="telemetry-orb"></span>
+                        </span>
+                    </div>
+                    <ul class="status-list">
+                        <li class="status-item">
+                            <div class="status-label">🧠 Tinkering With</div>
+                            <div class="status-value"><span data-status="building"></span></div>
+                        </li>
+                        <li class="status-item">
+                            <div class="status-label">⌚ Wrist Check</div>
+                            <div class="status-value"><span data-status="wrist"></span></div>
+                        </li>
+                        <li class="status-item">
+                            <div class="status-label">💧 Scent of the Day</div>
+                            <div class="status-value"><span data-status="scent"></span></div>
+                        </li>
+                        <li class="status-item">
+                            <div class="status-label">🎮 Unwinding</div>
+                            <div class="status-value"><span data-status="playing"></span></div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Discover Menu Window (Desktop Sidebar; Mobile Drawer Only on <= 880px) -->
+            <section class="window desktop-discover-window" aria-label="Discover pages">
+                <div class="titlebar">
+                    <span class="window-title"><span class="title-prefix">[NAV]</span> Discover</span>
+                </div>
+                <div class="window-body">
+                    <p>Coming soon</p>
+                    <!-- <ul class="discover-list">
+                        <li>
+                            <a href="#discover-guestbook" class="discover-link" data-discover="Guestbook">
+                                <span class="discover-link-left"><span>📟</span><span>Guestbook</span></span>
+                                <span class="discover-arrow">→</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#discover-bookmarks" class="discover-link" data-discover="Bookmarks & Webring">
+                                <span class="discover-link-left"><span>🌐</span><span>Bookmarks &amp;
+                                        Webring</span></span>
+                                <span class="discover-arrow">→</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#discover-music" class="discover-link" data-discover="Music & Rotation">
+                                <span class="discover-link-left"><span>💿</span><span>Music &amp; Rotation</span></span>
+                                <span class="discover-arrow">→</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#discover-gear" class="discover-link" data-discover="Desk & Gear">
+                                <span class="discover-link-left"><span>🖥️</span><span>Desk &amp; Gear</span></span>
+                                <span class="discover-arrow">→</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#discover-shrines" class="discover-link" data-discover="Archive / Shrines">
+                                <span class="discover-link-left"><span>✨</span><span>Archive / Shrines</span></span>
+                                <span class="discover-arrow">→</span>
+                            </a>
+                        </li>
+                    </ul> -->
+                </div>
+            </section>
+
+        </aside>
+
+        <!-- RIGHT MAIN CONTENT COLUMN -->
+        <div class="main-stack">
+
+            <!-- Welcome Window -->
+            <section id="sec-welcome" class="window">
+                <div class="titlebar">
+                    <span class="window-title"><span class="title-prefix">01</span> Welcome to my corner</span>
+                </div>
+                <div class="window-body">
+                    <h2 class="hero-greeting">Hey, welcome to my digital desk.</h2>
+                    <p class="hero-text">
+                        I wanted a personal corner on the internet that actually feels lived-in—somewhere between
+                        late-2000s glossy glass nostalgia and a clean, fast static notebook. Here I write about code,
+                        dump snapshots from daily life, and keep a shelf of the physical things that bring me joy.
+                    </p>
+                    <!-- <div class="hero-pills">
+                        <span class="pill-badge">⚡ Built for Jekyll + Sass</span>
+                        <span class="pill-badge">💿 Y2K Ice-Chrome Edition</span>
+                        <span class="pill-badge">📷 Analog &amp; Digital Moments</span>
+                    </div> -->
+                </div>
+            </section>
+
+            <!-- Personal Things Corner-->
+            <section id="sec-shelf" class="window">
+                <div class="titlebar">
+                    <span class="window-title">
+                        <span class="title-prefix">02</span>
+                        Personal Things Corner
+                    </span>
+                </div>
+                <div class="window-body">
+                    <p>Coming soon</p>
+                    <!-- <div class="filter-bar" role="tablist" aria-label="Filter personal shelf items">
+                        <button type="button" class="filter-pill active" data-filter="all">All Items</button>
+                        <button type="button" class="filter-pill" data-filter="watches">⌚ Watches</button>
+                        <button type="button" class="filter-pill" data-filter="figures">🗿 Figures</button>
+                        <button type="button" class="filter-pill" data-filter="perfume">🧴 Perfume</button>
+                        <button type="button" class="filter-pill" data-filter="hobbies">🎧 Hobbies</button>
+                    </div>
+
+                    <div class="shelf-grid" id="shelfGrid">
+                        <article class="shelf-card" data-category="watches">
+                            <div>
+                                <div class="shelf-top">
+                                    <div class="shelf-icon-capsule">⌚</div>
+                                    <span class="shelf-cat">Watches</span>
+                                </div>
+                                <h3 class="shelf-title">Seiko 5 Sports SRPD55</h3>
+                                <div class="shelf-sub">Caliber 4R36 · 42.5mm Steel</div>
+                            </div>
+                            <p class="shelf-note">
+                                My dependable daily beater. Watching the sweeping seconds hand through the exhibition
+                                caseback never gets old.
+                            </p>
+                        </article>
+
+                        <article class="shelf-card" data-category="perfume">
+                            <div>
+                                <div class="shelf-top">
+                                    <div class="shelf-icon-capsule">🧴</div>
+                                    <span class="shelf-cat">Perfume</span>
+                                </div>
+                                <h3 class="shelf-title">Terre d'Hermès Eau Givrée</h3>
+                                <div class="shelf-sub">Citron · Juniper · Mineral Wood</div>
+                            </div>
+                            <p class="shelf-note">
+                                Feels like ice-cold citrus over wet stone—a lifesaver in humid tropical heat when you
+                                still want something grounded.
+                            </p>
+                        </article>
+
+                        <article class="shelf-card" data-category="figures">
+                            <div>
+                                <div class="shelf-top">
+                                    <div class="shelf-icon-capsule">🗿</div>
+                                    <span class="shelf-cat">Figures</span>
+                                </div>
+                                <h3 class="shelf-title">1/7 Scale Desk Centerpiece</h3>
+                                <div class="shelf-sub">Good Smile Company · PVC</div>
+                            </div>
+                            <p class="shelf-note">
+                                Sits right next to my monitor under a soft blue LED strip. Great reminder to step back
+                                and appreciate physical craft.
+                            </p>
+                        </article>
+
+                        <article class="shelf-card" data-category="hobbies">
+                            <div>
+                                <div class="shelf-top">
+                                    <div class="shelf-icon-capsule">📷</div>
+                                    <span class="shelf-cat">Hobbies</span>
+                                </div>
+                                <h3 class="shelf-title">Night Street &amp; Rain Walks</h3>
+                                <div class="shelf-sub">35mm Equivalent · Neon Reflections</div>
+                            </div>
+                            <p class="shelf-note">
+                                Wandering around after rain with headphones on, hunting for puddles reflecting blue and
+                                amber storefront lights.
+                            </p>
+                        </article>
+                    </div> -->
+                </div>
+            </section>
+
+            <!-- Split Section: Recent Logs & Articles + Photo Dump -->
+            <div id="sec-blog-photos" class="split-grid">
+
+                <!-- Recent Logs & Articles -->
+                <section class="window">
+                    <div class="titlebar">
+                        <span class="window-title">
+                            <span class="title-prefix">LOG</span>
+                            Recent Logs &amp; Articles
+                        </span>
+                    </div>
+                    <div class="window-body">
+                        <p>Coming soon</p>
+                        <!-- <div class="post-list">
+                            <a href="#sec-blog-photos" class="post-row">
+                                <div class="post-meta">
+                                    <span>2026-11-18</span>
+                                    <span>#design #web</span>
+                                </div>
+                                <div class="post-title">Why I Miss Glossy UI &amp; Windows Vista's Soul</div>
+                                <div class="post-excerpt">Notes on bringing translucent depth back without sacrificing
+                                    readability.</div>
+                            </a>
+
+                            <a href="#sec-blog-photos" class="post-row">
+                                <div class="post-meta">
+                                    <span>2026-11-04</span>
+                                    <span>#computer-vision</span>
+                                </div>
+                                <div class="post-title">Writing Sobel &amp; Canny Edge Detection in Vanilla JS</div>
+                                <div class="post-excerpt">Manipulating raw HTML5 Canvas pixel buffers with zero external
+                                    libraries.</div>
+                            </a>
+
+                            <a href="#sec-blog-photos" class="post-row">
+                                <div class="post-meta">
+                                    <span>2026-10-21</span>
+                                    <span>#perfume #notes</span>
+                                </div>
+                                <div class="post-title">Best Fresh &amp; Woody Fragrances for Humid Weather</div>
+                                <div class="post-excerpt">Five bottles in my rotation that stay crisp even at 32°C.
+                                </div>
+                            </a>
+                        </div> -->
+                    </div>
+                </section>
+
+                <!-- Photo Dump (2x2 Grid + Lightbox) -->
+                <section class="window">
+                    <div class="titlebar">
+                        <span class="window-title"><span class="title-prefix">IMG</span> Photo Dump (Click to
+                            inspect)</span>
+                    </div>
+                    <div class="window-body">
+                        <p>Coming soon</p>
+                        <!-- <div class="photo-grid">
+                            <div class="photo-tile" role="button" tabindex="0" data-title="Rainy Dusk Overpass"
+                                data-exif="35mm · f/1.8 · ISO 800 · Nov 2026"
+                                data-story="Caught the blue hour right after an evening downpour. Everything looked like a classic cyber-blue wallpaper."
+                                data-bg="linear-gradient(135deg, #06182c 0%, #0e4d78 55%, #38bdf8 100%)">
+                                <svg width="100%" height="100%" viewBox="0 0 200 150" preserveAspectRatio="none">
+                                    <defs>
+                                        <linearGradient id="p1" x1="0" y1="0" x2="1" y2="1">
+                                            <stop offset="0%" stop-color="#07192e" />
+                                            <stop offset="55%" stop-color="#0c4a6e" />
+                                            <stop offset="100%" stop-color="#38bdf8" />
+                                        </linearGradient>
+                                    </defs>
+                                    <rect width="200" height="150" fill="url(#p1)" />
+                                    <circle cx="150" cy="42" r="18" fill="#bae6fd" fill-opacity="0.5" />
+                                    <path d="M0 110 Q70 95 200 115 L200 150 L0 150 Z" fill="#040d1a"
+                                        fill-opacity="0.82" />
+                                </svg>
+                                <div class="photo-caption-bar">rainy_dusk.jpg</div>
+                            </div>
+
+                            <div class="photo-tile" role="button" tabindex="0" data-title="Late Night Desk Setup"
+                                data-exif="28mm · f/2.0 · ISO 1250 · Oct 2026"
+                                data-story="Coffee, mechanical keyboard, and a fresh Jekyll build compiling at 1 AM."
+                                data-bg="linear-gradient(135deg, #090d16 0%, #1e3a8a 60%, #2dd4bf 100%)">
+                                <svg width="100%" height="100%" viewBox="0 0 200 150" preserveAspectRatio="none">
+                                    <rect width="200" height="150" fill="#0b1526" />
+                                    <rect x="35" y="30" width="130" height="75" rx="4" fill="#0284c7" fill-opacity="0.4"
+                                        stroke="#7dd3fc" stroke-opacity="0.6" />
+                                    <rect x="55" y="115" width="90" height="12" rx="2" fill="#38bdf8"
+                                        fill-opacity="0.45" />
+                                </svg>
+                                <div class="photo-caption-bar">desk_1am.jpg</div>
+                            </div>
+
+                            <div class="photo-tile" role="button" tabindex="0" data-title="Morning Espresso &amp; Watch"
+                                data-exif="50mm · f/2.2 · ISO 200 · Oct 2026"
+                                data-story="Quiet Sunday morning light hitting the brushed steel bezel before starting the week."
+                                data-bg="linear-gradient(135deg, #0f172a 0%, #0369a1 70%, #e0f2fe 100%)">
+                                <svg width="100%" height="100%" viewBox="0 0 200 150" preserveAspectRatio="none">
+                                    <rect width="200" height="150" fill="#0e223a" />
+                                    <circle cx="100" cy="75" r="36" fill="none" stroke="#7dd3fc" stroke-width="4"
+                                        stroke-opacity="0.7" />
+                                    <line x1="100" y1="75" x2="100" y2="52" stroke="#e0f2fe" stroke-width="2.5"
+                                        stroke-linecap="round" />
+                                    <line x1="100" y1="75" x2="118" y2="82" stroke="#38bdf8" stroke-width="2.5"
+                                        stroke-linecap="round" />
+                                </svg>
+                                <div class="photo-caption-bar">sunday_dial.jpg</div>
+                            </div>
+
+                            <div class="photo-tile" role="button" tabindex="0" data-title="Aquarium Glass Glow"
+                                data-exif="35mm · f/1.8 · ISO 640 · Sep 2026"
+                                data-story="Glowing cyan water, rising bubbles, and crisp glass reflections."
+                                data-bg="linear-gradient(135deg, #042f2e 0%, #0284c7 65%, #67e8f9 100%)">
+                                <svg width="100%" height="100%" viewBox="0 0 200 150" preserveAspectRatio="none">
+                                    <rect width="200" height="150" fill="#06374a" />
+                                    <circle cx="65" cy="95" r="8" fill="#a5f3fc" fill-opacity="0.5" />
+                                    <circle cx="82" cy="65" r="5" fill="#a5f3fc" fill-opacity="0.6" />
+                                    <circle cx="130" cy="50" r="11" fill="#67e8f9" fill-opacity="0.4" />
+                                </svg>
+                                <div class="photo-caption-bar">aqua_tank.jpg</div>
+                            </div>
+                        </div> -->
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Projects & Experiments -->
+            <section id="sec-projects" class="window">
+                <div class="titlebar">
+                    <span class="window-title"><span class="title-prefix">03</span> Projects &amp; Experiments</span>
+                </div>
+                <div class="window-body">
+                    <div class="project-grid">
+                        <p>Coming soon</p>
+                        <!-- <article class="project-card">
+                            <div class="project-header">
+                                <h3 class="project-title">Pure-JS Vision &amp; DIP Lab</h3>
+                                <span class="shelf-cat">Web</span>
+                            </div>
+                            <p class="shelf-note">
+                                Interactive browser-based digital image processing sandbox implementing filters,
+                                convolution kernels, and facial landmark detection without heavy frameworks.
+                            </p>
+                            <div class="tech-row">
+                                <span class="tech-tag">Vanilla JS</span>
+                                <span class="tech-tag">HTML5 Canvas</span>
+                                <span class="tech-tag">Computer Vision</span>
+                            </div>
+                        </article>
+
+                        <article class="project-card">
+                            <div class="project-header">
+                                <h3 class="project-title">Retail POS &amp; Inventory Suite</h3>
+                                <span class="shelf-cat">Desktop</span>
+                            </div>
+                            <p class="shelf-note">
+                                Tactile desktop point-of-sale and stock management system engineered with clean
+                                relational schemas and responsive receipt workflows.
+                            </p>
+                            <div class="tech-row">
+                                <span class="tech-tag">C#</span>
+                                <span class="tech-tag">WinForms</span>
+                                <span class="tech-tag">MySQL</span>
+                            </div>
+                        </article> -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Curriculum Vitae -->
+            <section id="sec-cv" class="window">
+                <div class="titlebar">
+                    <span class="window-title"><span class="title-prefix">04</span> Curriculum Vitae</span>
+                    <!-- WILL ADD LATER AFTER CV is available -->
+                    <!-- 
+                    <button type="button" class="btn btn-chrome btn-chrome-window" id="downloadCvBtn">
+                        Download PDF
+                    </button> 
+                    -->
+                </div>
+                <div class="window-body">
+                    <div class="cv-timeline">
+                        <div class="cv-item">
+                            <div class="post-meta"><span>2025 — Present</span><span>Surabaya, Indonesia</span></div>
+                            <div class="post-title">S.Kom. (BIT) in Informatics / Information Technology</div>
+                            <div class="post-excerpt">Focusing on Artificial Intelligence and Software Development at Institut STTS.</div>
+                        </div>
+                        <div class="cv-item">
+                            <div class="post-meta"><span>Core Toolkit</span><span>Languages &amp; Systems</span></div>
+                            <div class="post-title">JavaScript, C#, Jekyll / Sass, SQL</div>
+                            <div class="post-excerpt">Comfortable building from low-level pixel algorithms up to clean
+                                static publishing pipelines.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    {% include footer.html %}
+
+    <!-- Y2K Lightbox Modal for Photo Dump -->
+    <div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+        <div class="window lightbox-window">
+            <div class="titlebar">
+                <span class="window-title" id="lbTitle">Photo Viewer</span>
+                <button type="button" class="btn btn-chrome" id="lbClose"
+                    style="padding: 0.2rem 0.65rem; font-size: 0.72rem;">
+                    Close [X]
+                </button>
+            </div>
+            <div class="window-body">
+                <div class="lightbox-art" id="lbArt"></div>
+                <div class="post-meta" style="margin-bottom: 0.4rem;">
+                    <span id="lbExif"></span>
+                </div>
+                <p class="shelf-note" id="lbStory"></p>
+            </div>
+        </div>
     </div>
+
+    <!-- System Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/status.js' | relative_url }}"></script>
 
 </body>
 
